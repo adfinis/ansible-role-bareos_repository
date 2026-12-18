@@ -14,7 +14,7 @@ _bareos_repository_url:
     Fedora: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/{{ ansible_distribution }}_{{ ansible_distribution_major_version }}"
     RedHat: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/EL_{{ ansible_distribution_major_version }}"
     Suse: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/SUSE_{{ ansible_distribution_major_version }}"
-    Ubuntu: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/xUbuntu_{{ ansible_distribution_version }}"
+    Ubuntu: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/Ubuntu_{{ ansible_distribution_version }}"
     "Univention Corporate Server": "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/Debian_{{ _bareos_repository_ucs_version_map[ansible_distribution_version] | default(omit) }}"
     FreeBSD: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/FreeBSD_{{ ansible_distribution_major_version }}"
 
@@ -23,7 +23,7 @@ _bareos_repository_url:
     Fedora: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/{{ bareos_repository_version }}/{{ ansible_distribution }}_{{ ansible_distribution_major_version }}"
     RedHat: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/{{ bareos_repository_version }}/EL_{{ ansible_distribution_major_version }}"
     Suse: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/{{ bareos_repository_version }}/SUSE_{{ ansible_distribution_major_version }}"
-    Ubuntu: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/{{ bareos_repository_version }}/xUbuntu_{{ ansible_distribution_version }}"
+    Ubuntu: "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/{{ bareos_repository_version }}/{% if bareos_repository_version < 26 %}x{% endif %}Ubuntu_{{ ansible_distribution_version }}"
     "Univention Corporate Server": "{{ bareos_repository_base_url }}/{{ bareos_repository_release }}/{{ bareos_repository_version }}/Debian_{{ _bareos_repository_ucs_version_map[ansible_distribution_version] | default(omit) }}"
 
     # using the hard-coded string "download.bareos.com" rather than injecting credentials into `bareos_repository_base_url`. bareos is replacing '@' with _at_ for subscription usernames in FreeBSD repo URL

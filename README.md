@@ -60,7 +60,7 @@ bareos_repository_release: current
 
 # The version of Bareos to install.
 # Only affects `bareos_repository_type: subscription`.
-bareos_repository_version: 25
+bareos_repository_version: 26
 
 # You can enable tracebacks for troubleshooting purposes.
 bareos_repository_enable_tracebacks: no
@@ -86,22 +86,14 @@ Here is an overview of related roles:
 ![dependencies](https://raw.githubusercontent.com/adfinis/ansible-role-bareos_repository/png/requirements.png "Dependencies")
 
 ## [Compatibility](#compatibility)
+This role has been tested on the following distros:
 
-This role has been tested on these [container images](https://hub.docker.com/u/robertdebock):
-
-|container|tags|
+|Distro|Version|
 |---------|----|
-|[Debian](https://hub.docker.com/r/robertdebock/debian)|bookworm, bullseye, buster|
-|[EL](https://hub.docker.com/r/robertdebock/enterpriselinux)|7, 8, 9|
-|[Fedora](https://hub.docker.com/r/robertdebock/fedora/)|37, 38|
-|[opensuse](https://hub.docker.com/r/robertdebock/opensuse)|all|
-|[Ubuntu](https://hub.docker.com/r/robertdebock/ubuntu)|jammy, focal|
-
-The minimum version of Ansible required is 2.12, tests have been done to:
-
-- The previous version.
-- The current version.
-- The development version.
+|Debian|11, 12, 13|
+|Ubuntu|22.04, 24.04, 26.04|
+|Rocky Linux|9, 10|
+|Fedora|43,44|
 
 If you find issues, please register them in [GitHub](https://github.com/adfinis/ansible-role-bareos_repository/issues).
 
